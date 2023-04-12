@@ -163,12 +163,12 @@ Parameter names in functions are colliding with names of variables do not use sa
 - `mat4x4`
 - `string` - this is constant literal cannot be edited
 
-##Part 2 - API
+## Part 2 - API
 Soon
 
 - "C:\Program Files (x86)\Steam\steamapps\common\SovietRepublic\media_soviet\scripts\SOVIETInstructions.txt"
 
-##Part 3 - debugging and tricks
+## Part 3 - debugging and tricks
 Soon
 
 Notepad++ syntax coloring:
