@@ -16,11 +16,11 @@
 Comments may break lines of code between `)` of instruction and `{` of body. Try using comments in line above instructions like `if` or `while`.
 - `//` - comment line
 
-### Operatorts:
+### Operators:
 - `:` - declaring type of argument in function
-- `=` -  assign. Can be used to implicitly parse eg. float to int
+- `=` -  assign. Can be used to implicitly cast eg. float to int
 - `+` -  add
-- `-` -  substract
+- `-` -  subtract
 - `*` -  multiply
 - `/` -  divide
 - `%` -  modulo
@@ -28,8 +28,8 @@ Comments may break lines of code between `)` of instruction and `{` of body. Try
 - `&` -  logic AND
 - `|` -  logic OR
 - `!` -  logic NOT
-- `<` -  greater 
-- `>` -  lower
+- `>` -  greater 
+- `<` -  less
 - `?` -  equal
 - `()` -  bracket for math operation priority
 - `[]` - value at index of array
@@ -68,7 +68,7 @@ Parameter names in functions are colliding with names of variables do not use sa
     - invocation examples:
         - `_currentPlane = _planes[i];`
     
-- `defineInstruction` - functions working as indirect reference to code in game ( API exposed by devs). They are not returning any value but they can pass value as reference arguments.
+- `defineInstruction` - functions working as indirect reference to code in game (API exposed by devs). They are not returning any value but they can pass value as reference arguments.
     - definition examples:
         - `defineInstruction(ScreenMark_ClearAll, 1015);` - arguments: name, ID
         - `defineInstruction(Window_OpenBuildingWindow, 1007, int);` - arguments: name, ID, argument 1 type
@@ -138,7 +138,7 @@ Parameter names in functions are colliding with names of variables do not use sa
 
 - `defineStructVariable` - same as defineStruct but inside struct. Arguments: struct name, type, name. Examples above.
 - `defineStructArray` - same as defineArray but inside struct. Arguments: struct name, array type, name. Examples above.
-- `defineStructInstruction` - same as defineInstruction but inside struct. Arguments: struct name, naem, ID, arg1 type, arg2 type... . Examples above.
+- `defineStructInstruction` - same as defineInstruction but inside struct. Arguments: struct name, name, ID, arg1 type, arg2 type... . Examples above.
 
 ### Statements
 - `if`
