@@ -18,7 +18,7 @@ Comments may break lines of code between `)` of instruction and `{` of body. Try
 
 ### Operatorts:
 - `:` - declaring type of argument in function
-- `=` -  assign. Can be used to implicitly parse eg. double to int
+- `=` -  assign. Can be used to implicitly parse eg. float to int
 - `+` -  add
 - `-` -  substract
 - `*` -  multiply
