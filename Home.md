@@ -13,7 +13,7 @@
 ## Part 1 - Syntax
 
 ### Comments:
-    Comments may break lines of code between `)` of instruction and `{` of body. Try using comments in line above instructions like `if' or 'while'.
+Comments may break lines of code between `)` of instruction and `{` of body. Try using comments in line above instructions like `if` or `while`.
 - `//` - comment line
 
 ### Operatorts:
