@@ -34,9 +34,9 @@ Comments may break lines of code between `)` of instruction and `{` of body. Try
 - `()` -  bracket for math operation priority
 - `[]` - value at index of array
 - `{}` -  inside of code structure
-- `,` -  double type decimal part separator
+- `,` -  arguments separator
 - `;` -  end of line 
-- `.` -  struct value/function getter
+- `.` -  struct value/function getter or float type decimal part separator
 
 Examples:
 - `if(_vehicleType ? VEHICLETYPE_SHIP)` - if vehicleType is ship
