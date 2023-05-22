@@ -1,7 +1,7 @@
 # Pyrois script programming guide
 ## Introduction
 Pyrois is a custom interpreted scripting language made by Michal Kuchárik (Tau). Used as scripting language for games like: [Workers&Resources: Soviet Republic](https://store.steampowered.com/app/784150/Workers__Resources_Soviet_Republic/) and [Virtual_Robots](https://store.steampowered.com/app/692170/Virtual_Robots__Robot_programming_simulator/)
-##Guide structure
+## Guide structure
 This guide is made of 3 modules: 
 - syntax - explaining features of language
 - API - describing W&R:SR API for scripting
