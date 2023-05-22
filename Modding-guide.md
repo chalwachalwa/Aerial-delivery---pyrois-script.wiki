@@ -37,8 +37,8 @@ Reference your file with:
 ```
 include("include/declarations.txt");
 ```
-## Definitions files
-Game constants. To use game constants included in SOVIETInstructions.txt you must explicitiely call function 
+## Game constants.
+To use game constants included in SOVIETInstructions.txt you must explicitiely call function 
 ```
 InitConstants();
 ```
@@ -47,3 +47,5 @@ Due to fact that this language doesn't support C-like constans, all of them are 
 When declaring custom struct you must declare struct index. Indexes from 100 to 105 are used but you can use indexes higher, starting from 106.
 ## Debugging
 For this moment only method for debugging is adding Window_ShowText. You can sreamline your work a bit using fact that this language is interpreted so you don't have to close game. Just save .txt file and run script in game again.
+## Licence
+To avoid any frictions in community please add to your code permissive licence like MIT. Just copy this file and add to mod files [licence.txt](https://github.com/chalwachalwa/Aerial-delivery---pyrois-script/blob/master/license.txt) . Don't be cosmonaut ;P
