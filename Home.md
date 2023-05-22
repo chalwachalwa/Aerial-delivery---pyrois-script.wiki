@@ -78,7 +78,7 @@ Parameter names in functions are colliding with names of variables do not use sa
         - `Window_OpenBuildingWindow(_selectedBuilding);`
         - `Objectives_CreateNewString("Test window", "your test text");`
         
-- `defineFunction` - subroutines or functions returning value. First argument is a Name of function, second returned type, then invocation arguments names prefixed with `type :`. Note that arguments names are in fact declared variables (global!) and they are colliding variables namespace.
+- `defineFunction` - subroutines or functions returning value. First argument is a Name of function, second returned type, then invocation arguments names prefixed with `type :`. Note that arguments names are in fact declared variables (global!) and they are colliding variables namespace. Recursion is not working.
     - definition examples:
         ```
         defineFunction(ResourcesGetFromEventType, float, int: typeOfEvent)
@@ -141,26 +141,92 @@ Parameter names in functions are colliding with names of variables do not use sa
 - `defineStructInstruction` - same as defineInstruction but inside struct. Arguments: struct name, name, ID, arg1 type, arg2 type... . Examples above.
 
 ### Statements
-- `if`
+- `if` - logic decision statement can be used with more than one 'elseif' and 'else' block at the end. You can use logic operators and bracket to chain logic expressions or use nested 'if' statements.
+    - example:
+    ```
+    if(_random < 2)
+	{
+		_multiply = 1.0;
+		_maxDeliveryTime = 10.0;
+	}
+	elseif(_random < 4)
+	{
+		_multiply = 1.5;
+		_maxDeliveryTime = 10.0;
+	}
+	elseif(_random < 7)
+	{
+		_multiply = 2.0;
+		_maxDeliveryTime = 12.0;
+	}
+	else()
+	{
+		_multiply = 4.0;
+		_maxDeliveryTime = 18.0;
+	}
+    ```
 - `elseif`
 - `else`
-- `for`
-- `while`
-- `return`
-- `returnVoid`
-- `main`
+- `for` - loop executing specified number of iterations
+    - example:
+    ```
+    for (i = 0, i < width, i = i + 1)
+    {
+        for (j = 0, j < length, j = j + 1)
+        {
+            ar[i + j*width].x = i;
+            ar[i + j*width].y = j;
+        }
+    }
+    ```
+- `while` - loop executing as long as logic value is true
+    - example:
+    ```
+    while(1 ? 1)
+    {
+        // this will run forever
+    }
+    ```
+- `return` - mandatory for declarations of functions returning any non void type. Must return type expected in function declaration.
+    - Declaration example:
+    ```
+        defineFunction(Multiply, float, float: a, float: b)
+        {
+            return(result);
+        }
+    ```
+- `returnVoid` - mandatory for void functions declarations.
+    - Declaration example:
+    ```
+    defineFunction(InitScriptConstants, void)
+    {
+        MIN_DAYS_NEXT_EVENT = 30;
+        START_YEAR = 1960;
+        returnVoid();
+    }
+    ```
+- `main` - keyword marks entry point to script. You must declare only one function with this name per script.
+    - example:
+    ```
+    defineFunction(main, void)
+    {
+        // Do something
+        end();
+    }
+    ```
+- `end` - exit point of script. Must be used at the end of main function declaration.
 
 ### types
-- `void`
-- `char`
-- `int`
-- `float`
-- `vec2`
-- `vec3`
-- `vec4`
-- `mat2x2`
-- `mat3x3`
-- `mat4x4`
+- `void` - used for declaring function with no type returned
+- `char` - short integer can be used with '' to get ASCII code of alphanumeric symbol. Used in game API as boolean where 0 is False and 1 is True.
+- `int` - integer
+- `float` - floating point number
+- `vec2` - struct with float: x,y members
+- `vec3` - struct with float: x,y,z members
+- `vec4` - struct with float: x,y,z,m members
+- `mat2x2` - struct with vec2: r0,r1 members
+- `mat3x3` - struct with vec3: r0,r1,r2 members
+- `mat4x4` - struct with vec4: r0,r1,r2,r3 members
 - `string` - this is constant literal cannot be edited
 
 ## Part 2 - API
