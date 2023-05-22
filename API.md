@@ -99,14 +99,14 @@ float, fMineQualityOfSource
 float, fFieldSeeding
 float, fFieldGrowing
 float, fFieldHarvesting
-float, fPercFinished
+float, fPercFinished // construction progress from 0.0 to 1.0. Build buildings have value 1.0. 
 char, bDemolated
-float, fCurrentProduction
-int, nWalkingBuildingNum
+float, fCurrentProduction // industry: production, services: clients, housing: max number of residents
+int, nWalkingBuildingNum // number of buildings in walkable distance, use to limit iteration through Building_WalkingBuilding_GetID
 int, nParkingBuildingNum
 int, nVehiclesWorkingNum
-int, nWorkersNum
-int, nWorkersSecondaryNum
+int, nWorkersNum // all number of workers (both low and high educated)
+int, nWorkersSecondaryNum // current number of clients/prisoners/orphans
 char, bVisible
 float, fVisibleCameraDistance
 float, fPollution_AroundBuildingCurrent
@@ -115,7 +115,7 @@ float, fHeating_CurrentTemperature
 float, fHeating_WaterTankTemperatureCore
 float, fHeating_WaterTankTemperatureDisplay
 float, fHeating_WaterTankCapacity
-float, fEletric_Voltage
+float, fEletric_Voltage // voltage from 0.0 to 1.0
 float, fEletric_Wattage
 float, fEletric_CurcuitBreakerCapacity
 ```
@@ -125,13 +125,27 @@ Building_GetNumberOfBuildings(buildingsCount:int)
 Building_StartFire(buildingId:int)
 Building_SetTag(string, int)  // ??
 Building_GetByTag(string, int) // ??
-Building_WalkingBuilding_GetID(int, int, int) // ?? in m_Building id, in WalkingBuilding id, out WalkingBuilding id in m_Building
-Building_WalkingBuilding_GetDistance(int, int, float)
-Building_ParkingBuilding_GetID(int, int, int) // ?? in m_Building id, in ParkingBuilding id, out ParkingBuilding id in m_Building
-Building_ParkingBuilding_GetDistance(int, int, float)
-Building_Workers_GetID(int, int, int) // ??
-Building_WorkersSecondary_GetID(int, int, int) // ??
-Building_VehiclesWorking_GetID(int, int, int) // ??
+Building_WalkingBuilding_GetID(buildingId:int, index:int, WalkableRangeBuilding:int) // get id of buildings in walkable range
+//example:
+  defineVariable(Building, building);
+  defineVariable(int, i);
+  defineVariable(int, j);
+  defineVariable(int, k);
+
+  i = 50;
+  building.GetDataByIndex(i);
+  for(j = 0, j < building.nWalkingBuildingNum, j = j + 1)
+  {
+  	Building_WalkingBuilding_GetID(i, j, k);
+  	Building_StartFire(k);
+  }
+//
+Building_WalkingBuilding_GetDistance(buildingId:int, index:int, distance:float)
+Building_ParkingBuilding_GetID(buildingId:int, index:int, DrivableRangeBuilding:int)
+Building_ParkingBuilding_GetDistance(buildingId:int, index:int, distance:float)
+Building_Workers_GetID(buildingId:int, index:int, personId:int) 
+Building_WorkersSecondary_GetID(ibuildingId:int, index:int, personId:int) 
+Building_VehiclesWorking_GetID(buildingId:int, index:int, vehicleId:int) // assigned vehicles like ambulances
 Building_Demolish(buildingId:int)
 ```
 #Vehicles
