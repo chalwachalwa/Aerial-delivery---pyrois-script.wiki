@@ -2,21 +2,21 @@
 ** Work in Progress !!!! **
 
 
-### Current sources:
+### Current sources
 - [Archived documentation page](https://web.archive.org/web/20180709234014/http://colddarksoftware.eu/pyroisscript/documentation_pyrois/)
 - [Author's game using this scripts](https://store.steampowered.com/app/692170/Virtual_Robots__Robot_programming_simulator/)
-### Scripts in workshop:
+### Scripts in workshop
 - [citizen's workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2707931810&searchtext=)
 - [chalwa github](https://github.com/chalwachalwa)
 - [robs github](https://github.com/robs74)
 
 ## Part 1 - Syntax
 
-### Comments:
+### Comments
 Comments may break lines of code between `)` of instruction and `{` of body. Try using comments in line above instructions like `if` or `while`.
 - `//` - comment line
 
-### Operators:
+### Operators
 - `:` - declaring type of argument in function
 - `=` -  assign. Can be used to implicitly cast eg. float to int
 - `+` -  add
@@ -45,11 +45,11 @@ Examples:
 - `result = 31 % 5;` - result will be 1
 - `percent = (29.0/100.0);` - result will be about 0.29
 
-### Delimiters:
+### Delimiters
 - `""` - string
 - `''` - char
 
-### Definitions:
+### Definitions
 All definitions are global in scope of running script. 
 Before mentioning some entity in code it must be declared in lines before (up).
 Parameter names in functions are colliding with names of variables do not use same names.
