@@ -67,7 +67,7 @@
 
 # Buildings
 defineStruct(Building, 100)
-{
+
 
 	- GetDataByIndex,  int 
 	- GetDataByTag, string, int 
@@ -99,7 +99,7 @@ defineStruct(Building, 100)
 	- float, fEletric_Wattage
 	- float, fEletric_CurcuitBreakerCapacity
 
-}
+
 
 - Building_GetNumberOfBuildings
 - Building_StartFire
@@ -116,7 +116,7 @@ defineStruct(Building, 100)
 
 #Vehicles
 defineStruct(Vehicle, 101)
-{
+
 	- GetDataByIndex, 20000, int
 	- GetDataByTag, 20001, string, int
 	- vec3, vPosition
@@ -164,7 +164,7 @@ defineStruct(Vehicle, 101)
 # Citizens
 
 defineStruct(Person, 102)
-{
+
 	- GetDataByIndex, 30000, int
 	- GetDataByTag, 30001, string, int
 	- float, fStatusHappiness
@@ -185,7 +185,7 @@ defineStruct(Person, 102)
 	- char, bIsHome
 	- char, bIsUnemployed
 	- char, bIsUnemployedDueKids
-}
+
 
 - Person_SetTag
 - Person_GetByTag
@@ -206,7 +206,7 @@ defineStruct(Person, 102)
 # Resources
 
 defineStruct(Resources, 104)
-{
+
 	- float, workers);
 	- float, eletric);
 	- float, vehicles);
@@ -287,66 +287,66 @@ defineStruct(Resources, 104)
 	- GetProductionFromBuildingByTag, 50015, string, int);
 	- GetConsumptionFromBuildingByTag, 50016, string, int);
 	- ResetAmounts, 50004);
-}
+
 
 # StatRecord
 
 defineStruct(StatRecord, 105)
-{
-	Resources, ImportTonsRUB);
-	Resources, ImportValueRUB);
-	Resources, ImportTonsUSD);
-	Resources, ImportValueUSD);
-	Resources, ExportTonsRUB);
-	Resources, ExportValueRUB);
-	Resources, ExportTonsUSD);
-	Resources, ExportValueUSD);
-	Resources, SpendConstruction);
-	Resources, SpendFactories);
-	Resources, SpendShops);
-	Resources, SpendVehicles);
-	Resources, ResourcesProduced);
-	float, Vehicles_ImportUSD);
-	float, Vehicles_ImportRUB);
-	float, Vehicles_ExportUSD);
-	float, Vehicles_ExportRUB);
-	int, Citizens_Born);
-	int, Citizens_Dead);
-	int, Citizens_Escaped);
-	int, Citizens_ImigrantSoviet);
-	int, Citizens_ImigrantAfrica);
-	int, Tourism_ToursitGeneratedUSD);
-	int, Tourism_ToursitGeneratedRUB);
-	int, Tourism_ToursitEnteredUSD);
-	int, Tourism_ToursitEnteredRUB);
-	int, Tourism_ToursitEndedUSD);
-	int, Tourism_ToursitEndedRUB);
-	int, Tourism_ToursitReturnedUSD);
-	int, Tourism_ToursitReturnedRUB);
-	int, Tourism_ToursitDiedUSD);
-	int, Tourism_ToursitDiedRUB);
-	float, Tourism_ToursitScoreUSD);
-	float, Tourism_ToursitScoreRUB);
-	float[16], Tourism_SpendUSD);
-	float[16], Tourism_SpendRUB);
-	float, Tourism_SpendShopsUSD);
-	float, Tourism_SpendShopsRUB);
-	float, Tourism_SpendPubsUSD);
-	float, Tourism_SpendPubsRUB);
-	float, Tourism_SpendCinemasUSD);
-	float, Tourism_SpendCinemasRUB);
-	float, Tourism_SpendSportUSD);
-	float, Tourism_SpendSportRUB);
-	float, Tourism_SpendHotelsUSD);
-	float, Tourism_SpendHotelsRUB);
-	float, Tourism_SpendRidesUSD);
-	float, Tourism_SpendRidesRUB);
-    GetPresent, 60000);
-	GetFromPresentToDate_DMY, 60001, int, int, int);
-	GetFromPresentToDate_D365Y, 60002, int, int);
-	GetFromDateToDate_DMY, 60003, int, int, int, int, int, int);
-	GetFromDateToDate_D365Y, 60004, int, int, int, int);
-}
+
+	- Resources, ImportTonsRUB);
+	- Resources, ImportValueRUB);
+	- Resources, ImportTonsUSD);
+	- Resources, ImportValueUSD);
+	- Resources, ExportTonsRUB);
+	- Resources, ExportValueRUB);
+	- Resources, ExportTonsUSD);
+	- Resources, ExportValueUSD);
+	- Resources, SpendConstruction);
+	- Resources, SpendFactories);
+	- Resources, SpendShops);
+	- Resources, SpendVehicles);
+	- Resources, ResourcesProduced);
+	- float, Vehicles_ImportUSD);
+	- float, Vehicles_ImportRUB);
+	- float, Vehicles_ExportUSD);
+	- float, Vehicles_ExportRUB);
+	- int, Citizens_Born);
+	- int, Citizens_Dead);
+	- int, Citizens_Escaped);
+	- int, Citizens_ImigrantSoviet);
+	- int, Citizens_ImigrantAfrica);
+	- int, Tourism_ToursitGeneratedUSD);
+	- int, Tourism_ToursitGeneratedRUB);
+	- int, Tourism_ToursitEnteredUSD);
+	- int, Tourism_ToursitEnteredRUB);
+	- int, Tourism_ToursitEndedUSD);
+	- int, Tourism_ToursitEndedRUB);
+	- int, Tourism_ToursitReturnedUSD);
+	- int, Tourism_ToursitReturnedRUB);
+	- int, Tourism_ToursitDiedUSD);
+	- int, Tourism_ToursitDiedRUB);
+	- float, Tourism_ToursitScoreUSD);
+	- float, Tourism_ToursitScoreRUB);
+	- float[16], Tourism_SpendUSD);
+	- float[16], Tourism_SpendRUB);
+	- float, Tourism_SpendShopsUSD);
+	- float, Tourism_SpendShopsRUB);
+	- float, Tourism_SpendPubsUSD);
+	- float, Tourism_SpendPubsRUB);
+	- float, Tourism_SpendCinemasUSD);
+	- float, Tourism_SpendCinemasRUB);
+	- float, Tourism_SpendSportUSD);
+	- float, Tourism_SpendSportRUB);
+	- float, Tourism_SpendHotelsUSD);
+	- float, Tourism_SpendHotelsRUB);
+	- float, Tourism_SpendRidesUSD);
+	- float, Tourism_SpendRidesRUB);
+    - GetPresent, 60000);
+	- GetFromPresentToDate_DMY, 60001, int, int, int);
+	- GetFromPresentToDate_D365Y, 60002, int, int);
+	- GetFromDateToDate_DMY, 60003, int, int, int, int, int, int);
+	- GetFromDateToDate_D365Y, 60004, int, int, int, int);
+
 
 # CONSTANTS
 ```
