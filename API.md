@@ -48,20 +48,22 @@ Keep in mind get instructions overwrite variable specified as instruction argume
 - Random(int) // get random int number, use with `%` operator to get number from specified range 
 
 # Script execution
+```
 scriptName argument must reference other script file in format `otherScriptName.txt`
-- Script_StartNew(scriptName:string)
-- Script_Exists(scriptName:string, char exists) // returns 0 or 1
-- Script_SetUpdateFrequency(instructionsPerSecond:int) // how many script instructions are executed per second <1, 10000>
-- Script_GetUpdateFrequency(instructionsPerSecond:int)
-- Script_ResetUpdateTime() // ?? in case of in-game performance heavy functions, you can use this instruction to reset the update time and execute these functions only once per frame. \\ Most likely waites with more processing for next frame.
-- Script_SetContinuous(bool) // scripts are by default not continuous, meaning they are deleted once they reach the last line. by setting this to 1, your script will reset after it reaches the last line
-- Script_DestroyByName(scriptName:string)
-- Script_ExecutionEntireAtOnce(bool) // like Script_SetContinuous but guarantee whole script will be executed every frame once.
-- Script_ExecutionEntireAtOnceCD(seconds:float) // like Script_SetContinuous but guarantee whole script will be executed every specified seconds
-- Script_GetTime(seconds:time) // get number of ingame seconds since start, (pause) stops and (2x) double counting 
-- Script_EnterCriticalSection() // critical section guarantee instructions will be executed in same frame, could be useful for reading and writing to properties that can be changed during execution of script by other game systems
-- Script_LeaveCriticalSection()
-- Script_Sleep(seconds: float) // pause script execution for x seconds. does nothing if Script_ExecutionEntireAtOnce is 1 or if inside Script_EnterCriticalSection
+Script_StartNew(scriptName:string)
+Script_Exists(scriptName:string, char exists) // returns 0 or 1
+Script_SetUpdateFrequency(instructionsPerSecond:int) // how many script instructions are executed per second <1, 10000>
+Script_GetUpdateFrequency(instructionsPerSecond:int)
+Script_ResetUpdateTime() // ?? in case of in-game performance heavy functions, you can use this instruction to reset the update time and execute these functions only once per frame. \\ Most likely waites with more processing for next frame.
+Script_SetContinuous(bool) // scripts are by default not continuous, meaning they are deleted once they reach the last line. by setting this to 1, your script will reset after it reaches the last line
+Script_DestroyByName(scriptName:string)
+Script_ExecutionEntireAtOnce(bool) // like Script_SetContinuous but guarantee whole script will be executed every frame once.
+Script_ExecutionEntireAtOnceCD(seconds:float) // like Script_SetContinuous but guarantee whole script will be executed every specified seconds
+Script_GetTime(seconds:time) // get number of ingame seconds since start, (pause) stops and (2x) double counting 
+Script_EnterCriticalSection() // critical section guarantee instructions will be executed in same frame, could be useful for reading and writing to properties that can be changed during execution of script by other game systems
+Script_LeaveCriticalSection()
+Script_Sleep(seconds: float) // pause script execution for x seconds. does nothing if Script_ExecutionEntireAtOnce is 1 or if inside Script_EnterCriticalSection
+```
 
 # Objectives
 Objectives are shared beetween all running scripts it's important to understand this interference that can decouple scripts running at the same time.
