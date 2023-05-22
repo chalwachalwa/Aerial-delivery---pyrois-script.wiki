@@ -53,7 +53,7 @@ GetScreenSize(x:int, y:int)
 ```
 # Coding utilities
 ```
-Random(int) // get random int number, use with `%` operator to get number from specified range 
+Random(int) // get random int number from 0 to 2^15 (32768), use with `%` operator to get number from specified range 
 ```
 # Script execution
 ```
