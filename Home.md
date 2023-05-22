@@ -15,4 +15,5 @@ This guide is made of 3 modules:
 - [chalwa github](https://github.com/chalwachalwa)
 - [robs github](https://github.com/robs74)
 
+Thanks to robs for review and examples.
 
