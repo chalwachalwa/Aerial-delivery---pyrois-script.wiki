@@ -53,6 +53,11 @@ GetScreenSize(x:int, y:int)
 ```
 # Coding utilities
 ```
+inc(int) // increment by one - i++ statement 
+dec(int) // increment - i-- statement 
+value = sin(angleInRadians); 
+value = cos(angleInRadians); 
+
 Random(int) // get random int number from 0 to 2^15 (32768), use with `%` operator to get number from specified range 
 ```
 # Script execution
